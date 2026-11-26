@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeeves — Propuesta comercial · TB Cargo</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-pale: #FDF3D7;
+      --dark: #0A0A0A;
+      --dark2: #141414;
+      --dark3: #1E1E1E;
+      --dark4: #2A2A2A;
+      --gray: #6B7280;
+      --gray-light: #9CA3AF;
+      --white: #FFFFFF;
+      --off-white: #F9F9F7;
+      --border: rgba(255,255,255,0.08);
+      --usdc: #2775CA;
+      --usdt: #26A17B;
+      --kd-blue: #2E6BFF;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Helvetica, Arial, sans-serif;
+      background: var(--off-white);
+      color: #111;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Typography ── */
+    h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.025em; }
+    h3 { font-size: 1.25rem; font-weight: 700; }
+    h4 { font-size: 1rem; font-weight: 600; }
+    p { color: #444; }
+    em { font-style: normal; color: var(--gold); }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #E5E7EB;
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 1rem; }
+    .nav-brand .jeeves-logo {
+      font-size: 1.3rem; font-weight: 900; letter-spacing: -0.04em;
+      background: linear-gradient(135deg, #0A0A0A 0%, #444 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-divider { width: 1px; height: 24px; background: #D1D5DB; }
+    .nav-client { font-size: 0.85rem; font-weight: 700; color: var(--gold); letter-spacing: 0.02em; }
+    .nav-links { display: flex; gap: 0.5rem; }
+    .nav-links a {
+      font-size: 0.8rem; font-weight: 500; color: #555;
+      text-decoration: none; padding: 0.4rem 0.75rem;
+      border-radius: 6px; transition: all 0.2s;
+    }
+    .nav-links a:hover { background: #F3F4F6; color: #111; }
+    .nav-cta {
+      background: var(--dark); color: var(--white);
+      font-size: 0.82rem; font-weight: 600;
+      padding: 0.5rem 1.1rem; border-radius: 8px;
+      text-decoration: none; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #333; }
+
+    /* ── Section Wrapper ── */
+    .section { padding: 6rem 2rem; }
+    .section.dark { background: var(--dark); color: var(--white); }
+    .section.dark p { color: var(--gray-light); }
+    .section.dark-alt { background: var(--dark2); color: var(--white); }
+    .section.dark-alt p { color: var(--gray-light); }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(201,168,76,0.12); color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 0.35rem 0.85rem; border-radius: 999px; margin-bottom: 1.25rem;
+    }
+    .section-badge.light { background: rgba(201,168,76,0.08); }
+
+    /* ── Hero ── */
+    #sec-hero {
+      background: var(--dark);
+      padding: 6rem 2rem 5rem;
+      color: var(--white);
+      position: relative; overflow: hidden;
+    }
+    #sec-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hero-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .hero-title { color: var(--white); margin-bottom: 1.25rem; }
+    .hero-title em { color: var(--gold); }
+    .hero-subtitle { font-size: 1.1rem; color: #9CA3AF; margin-bottom: 2.5rem; line-height: 1.7; }
+    .hero-stats { display: flex; gap: 2rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .hero-stat { text-align: left; }
+    .hero-stat .num { font-size: 2rem; font-weight: 900; color: var(--gold); letter-spacing: -0.03em; }
+    .hero-stat .lbl { font-size: 0.75rem; color: #6B7280; font-weight: 500; margin-top: 0.15rem; }
+    .hero-cta-group { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      font-weight: 700; font-size: 0.9rem;
+      padding: 0.85rem 1.8rem; border-radius: 10px;
+      text-decoration: none; transition: all 0.2s;
+      display: inline-block; letter-spacing: -0.01em;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .btn-ghost {
+      color: var(--gray-light); font-weight: 500; font-size: 0.9rem;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); }
+
+    /* Card visual — Jeeves Elite */
+    .hero-visual { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+    .jcard {
+      width: 100%; max-width: 470px; aspect-ratio: 1.586;
+      border-radius: 24px; padding: 1.9rem 2.1rem;
+      background: linear-gradient(125deg, #0D0D0D 0%, #1B1B1B 48%, #2B2412 100%);
+      border: 1px solid rgba(201,168,76,0.35);
+      box-shadow: 0 30px 60px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.03) inset;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transform: rotate(-2.5deg);
+    }
+    .jcard::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 55% 70% at 82% 12%, rgba(201,168,76,0.22) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .jcard::after {
+      content: '';
+      position: absolute; top: -60%; left: -20%;
+      width: 55%; height: 220%;
+      background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,0.045) 45%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.045) 55%, transparent 100%);
+      transform: rotate(12deg);
+      pointer-events: none;
+    }
+    .jcard-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .jcard-logo { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.04em; color: var(--white); }
+    .jcard-elite {
+      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold) 0%, #E8C96A 55%, #A9863A 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      border: 1px solid rgba(201,168,76,0.45);
+      padding: 0.32rem 0.8rem; border-radius: 999px;
+    }
+    .jcard-mid { display: flex; align-items: center; gap: 1rem; }
+    .jcard-chip {
+      width: 48px; height: 36px; border-radius: 7px;
+      background: linear-gradient(135deg, #E8C96A 0%, #C9A84C 45%, #9A7B32 100%);
+      position: relative; flex-shrink: 0;
+    }
+    .jcard-chip::before {
+      content: '';
+      position: absolute; inset: 6px;
+      border: 1px solid rgba(60,45,10,0.55); border-radius: 4px;
+    }
+    .jcard-chip::after {
+      content: '';
+      position: absolute; top: 50%; left: 0; right: 0; height: 1px;
+      background: rgba(60,45,10,0.55);
+    }
+    .jcard-wave { font-size: 1.2rem; color: rgba(255,255,255,0.55); transform: rotate(90deg); }
+    .jcard-number {
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem); font-weight: 600; color: #E5E7EB;
+      letter-spacing: 0.14em; font-variant-numeric: tabular-nums;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.6);
+    }
+    .jcard-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+    .jcard-holder .lbl, .jcard-exp .lbl {
+      font-size: 0.55rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6B7280; margin-bottom: 0.2rem;
+    }
+    .jcard-holder .val { font-size: 0.95rem; font-weight: 700; color: var(--white); letter-spacing: 0.08em; text-transform: uppercase; }
+    .jcard-exp .val { font-size: 0.85rem; font-weight: 600; color: #D1D5DB; letter-spacing: 0.08em; }
+    .jcard-company { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.06em; color: var(--gold); }
+    .jcard-caption { font-size: 0.78rem; color: #6B7280; text-align: center; }
+    .jcard-caption strong { color: var(--gold); font-weight: 700; }
+
+    /* ── Grid Layouts ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+
+    /* ── Feature Cards ── */
+    .feat-card {
+      background: var(--dark3); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.75rem;
+    }
+    .feat-card-light {
+      background: var(--white); border: 1px solid #E5E7EB;
+      border-radius: var(--radius); padding: 1.75rem;
+    }
+    .feat-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .feat-card h4 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+    .feat-card p { font-size: 0.85rem; line-height: 1.65; }
+    .feat-card-light h4 { font-size: 1rem; font-weight: 700; color: #111; margin-bottom: 0.5rem; }
+    .feat-card-light p { font-size: 0.85rem; line-height: 1.65; color: #555; }
+
+    /* ── Section Header ── */
+    .sec-header { margin-bottom: 3rem; }
+    .sec-header h2 em { color: var(--gold); }
+    .sec-header p { font-size: 1.05rem; margin-top: 0.75rem; max-width: 640px; }
+    .sec-header.center { text-align: center; }
+    .sec-header.center p { margin-left: auto; margin-right: auto; }
+
+    /* ── Comparison Table ── */
+    .compare-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .compare-table th {
+      padding: 1rem 1.25rem; text-align: left;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #9CA3AF; border-bottom: 1px solid var(--border);
+    }
+    .compare-table th:not(:first-child) { text-align: center; }
+    .compare-table td {
+      padding: 1rem 1.25rem; font-size: 0.88rem; color: #D1D5DB;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      vertical-align: middle;
+    }
+    .compare-table td:not(:first-child) { text-align: center; }
+    .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+    .compare-table .col-jeeves { background: rgba(201,168,76,0.06); }
+    .compare-table th.col-jeeves { color: var(--gold); }
+    .check { color: #34D399; font-size: 1.1rem; }
+    .cross { color: #F87171; font-size: 1.1rem; }
+    .neutral { color: #9CA3AF; }
+
+    /* ── Calculator ── */
+    .calc-wrapper {
+      background: var(--white); border-radius: 20px;
+      border: 1px solid #E5E7EB; overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .calc-header {
+      background: var(--dark); padding: 1.5rem 2rem;
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .calc-header h3 { color: var(--white); font-size: 1rem; }
+    .calc-header .badge {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+      background: rgba(201,168,76,0.2); color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 0.25rem 0.65rem; border-radius: 999px;
+    }
+    .calc-body { padding: 2rem; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .calc-section-title {
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--gray); margin-bottom: 1rem;
+      padding-bottom: 0.5rem; border-bottom: 1px solid #E5E7EB;
+    }
+    .calc-field { margin-bottom: 1.25rem; }
+    .calc-field label { font-size: 0.82rem; font-weight: 600; color: #374151; display: block; margin-bottom: 0.4rem; }
+    .calc-field .hint { font-size: 0.72rem; color: var(--gray); margin-top: 0.25rem; }
+    .calc-input-wrap { position: relative; }
+    .calc-input-wrap .prefix {
+      position: absolute; left: 0.75rem; top: 50%; transform: translateY(-50%);
+      font-size: 0.85rem; font-weight: 600; color: var(--gray);
+    }
+    .calc-input-wrap .suffix {
+      position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%);
+      font-size: 0.75rem; color: var(--gray);
+    }
+    input[type="number"], input[type="text"], select {
+      width: 100%; padding: 0.65rem 0.9rem;
+      border: 1.5px solid #E5E7EB; border-radius: 8px;
+      font-size: 0.9rem; font-family: inherit;
+      background: #FAFAFA; color: #111;
+      transition: border-color 0.2s;
+      -moz-appearance: textfield;
+    }
+    input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
+    input[type="number"]:focus, select:focus { outline: none; border-color: var(--gold); background: #fff; }
+    .has-prefix input { padding-left: 2rem; }
+    .has-suffix input { padding-right: 3.5rem; }
+    .editable { background: #FFFBEF !important; border-color: #E8C96A !important; }
+
+    .calc-results {
+      background: var(--dark); border-radius: 14px;
+      padding: 1.75rem; margin-top: 1.5rem;
+    }
+    .calc-results h4 { color: var(--white); margin-bottom: 1.25rem; font-size: 0.95rem; }
+    .result-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .result-row:last-child { border-bottom: none; }
+    .result-label { font-size: 0.82rem; color: #9CA3AF; }
+    .result-value { font-size: 0.9rem; font-weight: 700; color: var(--white); }
+    .result-row.highlight { background: rgba(201,168,76,0.08); margin: 0 -1rem; padding: 0.75rem 1rem; border-radius: 8px; }
+    .result-row.highlight .result-label { color: var(--gold); font-weight: 600; }
+    .result-row.highlight .result-value { color: var(--gold); font-size: 1.05rem; }
+    .result-row.total { padding-top: 1rem; margin-top: 0.5rem; }
+    .result-row.total .result-label { color: var(--white); font-weight: 700; font-size: 0.9rem; }
+    .result-row.total .result-value { font-size: 1.3rem; color: var(--gold); }
+
+    /* ── Timeline / Flow ── */
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+    .flow::before {
+      content: '';
+      position: absolute; top: 28px; left: 12.5%; right: 12.5%;
+      height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+    .flow-step { text-align: center; padding: 0 1rem; }
+    .flow-dot {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--dark3); border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem; font-size: 1.4rem; position: relative; z-index: 1;
+    }
+    .flow-step h4 { font-size: 0.88rem; color: var(--white); margin-bottom: 0.4rem; }
+    .flow-step p { font-size: 0.78rem; color: #6B7280; }
+    .flow-time { font-size: 0.7rem; color: var(--gold); font-weight: 700; margin-top: 0.4rem; }
+
+    /* ── CTA Section ── */
+    #sec-cta { background: var(--dark); padding: 6rem 2rem; }
+    .cta-card {
+      background: linear-gradient(135deg, #1A1A1A 0%, #222 100%);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 24px; padding: 4rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(201,168,76,0.1) 0%, transparent 70%);
+    }
+    .cta-card h2 { color: var(--white); position: relative; z-index: 1; }
+    .cta-card p { color: #9CA3AF; font-size: 1.05rem; margin-top: 0.75rem; position: relative; z-index: 1; }
+    .contact-card {
+      display: inline-flex; align-items: center; gap: 1.5rem;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 1.5rem 2.5rem;
+      margin-top: 2.5rem; position: relative; z-index: 1;
+    }
+    .contact-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold) 0%, #E8A84C 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 900; color: var(--dark);
+    }
+    .contact-info { text-align: left; }
+    .contact-info .name { font-size: 1rem; font-weight: 700; color: var(--white); }
+    .contact-info .role { font-size: 0.8rem; color: #9CA3AF; margin-top: 0.1rem; }
+    .contact-info .email { font-size: 0.82rem; color: var(--gold); margin-top: 0.4rem; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; margin-top: 1.75rem; position: relative; z-index: 1; }
+
+    /* ── Highlight Banner ── */
+    .banner {
+      background: linear-gradient(90deg, rgba(201,168,76,0.12) 0%, rgba(201,168,76,0.04) 100%);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius); padding: 1.5rem 2rem;
+      display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+    }
+    .banner-icon { font-size: 2rem; }
+    .banner-text h4 { color: #111; margin-bottom: 0.25rem; }
+    .banner-text p { font-size: 0.85rem; color: #555; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark); border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem; text-align: center;
+    }
+    footer p { font-size: 0.78rem; color: #6B7280; }
+    footer strong { color: #9CA3AF; }
+
+    /* ── Utilities ── */
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mt-3 { margin-top: 1.5rem; }
+    .mt-4 { margin-top: 2rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .mb-3 { margin-bottom: 1.5rem; }
+    .text-gold { color: var(--gold); }
+    .text-sm { font-size: 0.82rem; }
+    .text-xs { font-size: 0.72rem; }
+    .font-bold { font-weight: 700; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero-grid, .grid-2, .calc-grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .grid-4 { grid-template-columns: 1fr 1fr; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .flow::before { display: none; }
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+    }
+    .steps-list { list-style:none; counter-reset: s; display:grid; gap:1rem; }
+    .steps-list li { counter-increment: s; background: var(--white); border:1px solid #E5E7EB; border-radius: var(--radius-sm); padding:1.1rem 1.25rem 1.1rem 3.6rem; position:relative; font-size:0.9rem; color:#374151; }
+    .steps-list li::before { content: counter(s); position:absolute; left:1.1rem; top:1rem; width:1.8rem; height:1.8rem; border-radius:50%; background: var(--dark); color: var(--gold); font-weight:800; display:flex; align-items:center; justify-content:center; font-size:0.85rem; }
+    .price-row td:first-child { color:#E5E7EB; font-weight:600; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+<nav>
+  <div class="nav-brand">
+    <span class="jeeves-logo">Jeeves</span>
+    <div class="nav-divider"></div>
+    <span class="nav-client">TB CARGO</span>
+  </div>
+  <div class="nav-links">
+    <a href="#sec-pagos">Pagos al exterior</a>
+    <a href="#sec-tarjetas">Tarjetas para la flota</a>
+    <a href="#sec-calc">Calculadora</a>
+    <a href="#sec-condiciones">Condiciones</a>
+  </div>
+  <a href="#sec-cta" class="nav-cta">Próximos pasos →</a>
+</nav>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section id="sec-hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-label">Jeeves × TB Cargo · Propuesta comercial · Noviembre 2026</div>
+        <h1 class="hero-title">
+          Pagos al exterior sin trabas<br>
+          <em>y tarjetas para toda la flota.</em>
+        </h1>
+        <p class="hero-subtitle">
+          Una cuenta en dólares en Estados Unidos a nombre de cada sociedad, fondeable en pesos. Desde ahí pueden pagar fletes y proveedores en el exterior, y emitir tarjetas corporativas para sus choferes en la frontera con Bolivia. Las dos razones sociales se gestionan con un solo acceso.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#sec-calc" class="btn-primary">Calcular el ahorro →</a>
+          <a href="#sec-cta" class="btn-ghost">Hablar con María ↓</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num">30–60 min</div>
+            <div class="lbl">Pesos → dólares en tu cuenta</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">US$0</div>
+            <div class="lbl">Costo por transferencia</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">1%</div>
+            <div class="lbl">Cashback en tarjetas</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num">2→1</div>
+            <div class="lbl">Sociedades, un solo login</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="jcard">
+          <div class="jcard-top">
+            <span class="jcard-logo">Jeeves</span>
+            <span class="jcard-elite">Visa</span>
+          </div>
+          <div class="jcard-mid">
+            <div class="jcard-chip"></div>
+            <span class="jcard-wave">〣</span>
+          </div>
+          <div class="jcard-number">4532 &nbsp;••••&nbsp; •••• &nbsp;0817</div>
+          <div class="jcard-bottom">
+            <div class="jcard-holder">
+              <div class="lbl">Card Holder</div>
+              <div class="val">Chofer · Flota Bolivia</div>
+            </div>
+            <div class="jcard-exp">
+              <div class="lbl">Válida hasta</div>
+              <div class="val">11/29</div>
+            </div>
+            <div class="jcard-company">TB CARGO</div>
+          </div>
+        </div>
+        <p class="jcard-caption">Tarjeta corporativa <strong>Jeeves Visa</strong>: física o virtual, emitida en EE.UU. y asignable a cualquier titular</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ ① PAGOS AL EXTERIOR ═══════════════════════════════ -->
+<section id="sec-pagos" class="section dark">
+  <div class="container">
+    <div class="sec-header">
+      <div class="section-badge">① Pagos al exterior · Fletes y proveedores</div>
+      <h2>Del pago en 72–96 horas<br><em>al mismo día.</em></h2>
+      <p>Hoy los pagos al exterior van por dos vías. Con la sociedad de bolsa, las transferencias tardan entre 72 y 96 horas, y más si el destino es China. Con el banco, los fletes de exportación chocan con trabas y pedidos de documentación. Con Jeeves, cada sociedad tiene su propia cuenta en dólares, la fondea en pesos y paga directo desde la plataforma.</p>
+    </div>
+
+    <!-- Flow -->
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-dot">🇦🇷</div>
+        <h4>Fondeo en pesos</h4>
+        <p>Transferís pesos al CVU a nombre de la sociedad (o dólares por SWIFT)</p>
+        <div class="flow-time">Desde tu banco</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">💵</div>
+        <h4>Acreditación en USD</h4>
+        <p>Los fondos llegan en dólares a la cuenta en Estados Unidos</p>
+        <div class="flow-time">~ 30–60 min</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">🌎</div>
+        <h4>Pago al exterior</h4>
+        <p>En dólares o en la moneda local del destinatario, adjuntando la factura</p>
+        <div class="flow-time">Sin costo por operación</div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-dot">✅</div>
+        <h4>Comprobante y conciliación</h4>
+        <p>Comprobante de cada pago (MT103 / ACH / Fedwire) y movimientos en tiempo real</p>
+        <div class="flow-time">Automático</div>
+      </div>
+    </div>
+
+    <div class="mt-4 grid-2">
+      <div class="feat-card" style="border-color: rgba(201,168,76,0.35);">
+        <div class="feat-icon">🚛</div>
+        <h4>Fletes de exportación</h4>
+        <p>Pagá los servicios de flete y los proveedores del exterior desde la cuenta en dólares de la sociedad. Para cada pago alcanza con la factura o invoice que lo respalda, sin los formularios que hoy les piden en Argentina.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🇧🇷</div>
+        <h4>Brasil, con rieles locales</h4>
+        <p>Pagos a Brasil por rieles locales en reales, en general en menos de 2 horas. También hay rieles locales para Colombia, México, la Unión Europea, el Reino Unido y Estados Unidos (ACH y Fedwire).</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🇨🇳</div>
+        <h4>China y otros destinos</h4>
+        <p>Transferencias internacionales en dólares o en moneda local, con la opción de programarlas. Cada envío queda registrado con su comprobante y visible al instante en la plataforma.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔁</div>
+        <h4>Cobros en la misma cuenta</h4>
+        <p>Además de pagar, la cuenta puede recibir dólares de clientes o proveedores del exterior, ya sea por SWIFT o dentro de Estados Unidos, así los fondos quedan disponibles para operar.</p>
+      </div>
+    </div>
+
+    <!-- Comparison table -->
+    <div class="mt-4">
+      <h3 style="color: var(--white); margin-bottom: 1.5rem;">Jeeves vs. cómo pagan hoy</h3>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th class="col-jeeves">Jeeves</th>
+            <th>Sociedad de bolsa</th>
+            <th>Banco</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tiempo de la transferencia</td>
+            <td class="col-jeeves text-gold font-bold">Mismo día · Brasil en menos de 2 h</td>
+            <td>72–96 h (más hacia China)</td>
+            <td><span class="neutral">~</span> Variable</td>
+          </tr>
+          <tr>
+            <td>Pago de fletes de exportación</td>
+            <td class="col-jeeves"><span class="check">✓</span> Con factura que lo respalde</td>
+            <td><span class="check">✓</span></td>
+            <td><span class="cross">✗</span> Trabas y documentación extra</td>
+          </tr>
+          <tr>
+            <td>Costo por transferencia</td>
+            <td class="col-jeeves text-gold font-bold">US$0</td>
+            <td>Comisión variable</td>
+            <td>Comisión + gastos</td>
+          </tr>
+          <tr>
+            <td>Tarjetas para choferes de Bolivia</td>
+            <td class="col-jeeves"><span class="check">✓</span> Físicas y virtuales, a cualquier titular</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span> No las otorgan</td>
+          </tr>
+          <tr>
+            <td>Visibilidad de pagos y gastos</td>
+            <td class="col-jeeves"><span class="check">✓</span> En tiempo real</td>
+            <td><span class="neutral">~</span> Por extracto</td>
+            <td><span class="neutral">~</span> Por extracto</td>
+          </tr>
+          <tr>
+            <td>Dos sociedades</td>
+            <td class="col-jeeves"><span class="check">✓</span> Un login, cambio de cuenta con un clic</td>
+            <td>Cuentas separadas</td>
+            <td>Cuentas separadas</td>
+          </tr>
+          <tr>
+            <td>Cashback</td>
+            <td class="col-jeeves text-gold font-bold">1% en tarjetas</td>
+            <td><span class="cross">✗</span></td>
+            <td><span class="cross">✗</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ ② TARJETAS ═══════════════════════════════ -->
+<section id="sec-tarjetas" class="section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="section-badge light">② Tarjetas corporativas · Flota y equipo</div>
+      <h2>Una tarjeta para cada chofer,<br><em>con control desde la oficina.</em></h2>
+      <p>Hace meses que buscan cómo darles tarjeta a los choferes bolivianos. En Jeeves, los titulares de tarjeta no tienen que ser empleados en relación de dependencia: alcanza con cargar sus datos básicos en la plataforma para asignarles una tarjeta física o virtual, con su propio límite.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="feat-card-light">
+        <div class="feat-icon">🪪</div>
+        <h4>Tarjetas para titulares externos</h4>
+        <p>Asignale una tarjeta a cada chofer como titular, aunque no sea empleado de la sociedad. Las virtuales son ilimitadas y funcionan con Apple Pay y Google Pay. Las primeras 10 físicas no tienen costo de emisión.</p>
+      </div>
+      <div class="feat-card-light">
+        <div class="feat-icon">⛽</div>
+        <h4>Límites por chofer y por categoría</h4>
+        <p>Combustible, peajes, viáticos: definí cuánto puede gastar cada titular y en qué. Podés congelar una tarjeta o ajustarle el límite en un clic.</p>
+      </div>
+      <div class="feat-card-light">
+        <div class="feat-icon">📲</div>
+        <h4>Comprobantes por WhatsApp</h4>
+        <p>Después de cada compra, el titular recibe un WhatsApp para mandar la foto del ticket o la factura, y el gasto queda conciliado en la plataforma.</p>
+      </div>
+      <div class="feat-card-light">
+        <div class="feat-icon">🤖</div>
+        <h4>Asistente con IA y exportación contable</h4>
+        <p>Preguntale al asistente cuánto le transferiste a un proveedor o cuántos pagos hiciste en el mes. Después exportás los movimientos a tu sistema contable para cerrar el mes más rápido.</p>
+      </div>
+    </div>
+
+    <!-- Live purchase demo -->
+    <div class="mt-4" style="background: #0A0A0A; border-radius: 20px; padding: 2rem; border: 1px solid #222;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <span style="font-size: 0.7rem; color: #6B7280; text-transform: uppercase; letter-spacing: 0.1em;">Compra aprobada · Ejemplo</span>
+        <span style="font-size: 0.7rem; color: #34D399; font-weight: 700;">● CONFIRMADA</span>
+      </div>
+      <div style="font-size: 2.5rem; font-weight: 900; color: white; letter-spacing: -0.04em;">USD 120.00<span style="color: var(--gold); font-size: 1rem; font-weight: 700; margin-left: 0.5rem;">Combustible · Ruta de frontera</span></div>
+      <div style="font-size: 0.82rem; color: #6B7280; margin-top: 0.3rem;">Tarjeta virtual #Chofer-07 · Titular: chofer de la flota · Sociedad: TB Cargo</div>
+      <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
+        <span style="font-size: 0.78rem; background: rgba(52,211,153,0.1); color: #34D399; border: 1px solid rgba(52,211,153,0.2); padding: 0.4rem 0.9rem; border-radius: 999px;">✓ Dentro del límite de combustible</span>
+        <span style="font-size: 0.78rem; background: rgba(52,211,153,0.1); color: #34D399; border: 1px solid rgba(52,211,153,0.2); padding: 0.4rem 0.9rem; border-radius: 999px;">✓ Ticket recibido por WhatsApp</span>
+        <span style="font-size: 0.78rem; background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); padding: 0.4rem 0.9rem; border-radius: 999px;">🎁 1% cashback</span>
+        <span style="font-size: 0.78rem; background: rgba(99,102,241,0.1); color: #818CF8; border: 1px solid rgba(99,102,241,0.2); padding: 0.4rem 0.9rem; border-radius: 999px;">📊 Visible en tiempo real</span>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <div class="banner">
+        <div class="banner-icon">🏢</div>
+        <div class="banner-text">
+          <h4>Dos sociedades, un solo equipo de administración</h4>
+          <p>Cada razón social tiene su propia cuenta, pero se manejan con un solo login. Con un botón cambiás de empresa y ves el dashboard de cada una con sus propios movimientos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ ③ CALCULADORA ═══════════════════════════════ -->
+<section id="sec-calc" class="section" style="background: #F3F4F6;">
+  <div class="container">
+    <div class="sec-header center">
+      <div class="section-badge light">③ Calculadora de ahorro</div>
+      <h2>¿Cuánto ahorran<br><em>en un año?</em></h2>
+      <p>Cargá el volumen mensual de pagos al exterior, lo que te cuesta hoy cada transferencia y el gasto con tarjeta. El resultado se actualiza al instante.</p>
+    </div>
+
+    <div class="calc-wrapper">
+      <div class="calc-header">
+        <h3>💰 Calculadora de ahorro · TB Cargo × Jeeves</h3>
+        <span class="badge">Celdas en dorado = editables</span>
+      </div>
+      <div class="calc-body">
+        <div class="calc-grid">
+          <div>
+            <div class="calc-section-title">🌎 Pagos al exterior</div>
+            <div class="calc-field">
+              <label>Volumen mensual de pagos al exterior</label>
+              <div class="calc-input-wrap has-prefix has-suffix">
+                <span class="prefix">$</span>
+                <input type="number" id="vol_transfer" value="30000" step="1000" class="editable" oninput="calcular()">
+                <span class="suffix">USD/mes</span>
+              </div>
+              <div class="hint">Fletes, proveedores y servicios del exterior, sumando las dos sociedades.</div>
+            </div>
+            <div class="calc-field">
+              <label>Costo actual por transferencia (comisiones)</label>
+              <div class="calc-input-wrap has-suffix">
+                <input type="number" id="costo_actual" value="2" step="0.1" class="editable" oninput="calcular()">
+                <span class="suffix">%</span>
+              </div>
+              <div class="hint">Comisión que cobra hoy la sociedad de bolsa o el banco; según el mercado suele ir del 1% al 3%.</div>
+            </div>
+            <div class="calc-field">
+              <label>Fondeo en pesos con Jeeves (CVU → USD)</label>
+              <div class="calc-input-wrap has-suffix">
+                <input type="number" value="0.50" readonly style="background: #F3F4F6; color: #6B7280; cursor: default;">
+                <span class="suffix">% fijo</span>
+              </div>
+              <div class="hint">Si fondean en dólares por SWIFT, no aplica. Las transferencias salientes no tienen costo por operación.</div>
+            </div>
+
+            <div class="calc-section-title" style="margin-top: 1.5rem;">💳 Tarjetas</div>
+            <div class="calc-field">
+              <label>Gasto mensual con tarjetas (flota y equipo)</label>
+              <div class="calc-input-wrap has-prefix has-suffix">
+                <span class="prefix">$</span>
+                <input type="number" id="gasto_tarjeta" value="5000" step="500" class="editable" oninput="calcular()">
+                <span class="suffix">USD/mes</span>
+              </div>
+              <div class="hint">Combustible, peajes, viáticos de los choferes y suscripciones.</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="calc-section-title">✅ Resumen anual</div>
+            <div class="calc-results">
+              <h4>Ahorro con Jeeves · Año 1</h4>
+              <div class="result-row">
+                <span class="result-label">Costo actual de los pagos al exterior</span>
+                <span class="result-value" id="r_actual">—</span>
+              </div>
+              <div class="result-row">
+                <span class="result-label">Costo con Jeeves (0,50% de fondeo · US$0 por transferencia)</span>
+                <span class="result-value" id="r_jeeves">—</span>
+              </div>
+              <div class="result-row">
+                <span class="result-label">🌎 Ahorro en pagos al exterior</span>
+                <span class="result-value" id="r_ahorro_transfer" style="color: #34D399;">—</span>
+              </div>
+              <div class="result-row">
+                <span class="result-label">🎁 Cashback 1% en tarjetas</span>
+                <span class="result-value" id="r_cashback" style="color: #34D399;">—</span>
+              </div>
+              <div class="result-row">
+                <span class="result-label">⚡ Apertura de cuenta bonificada</span>
+                <span class="result-value" style="color: #34D399;">US$ 500</span>
+              </div>
+              <div style="height: 1px; background: rgba(255,255,255,0.06); margin: 1rem 0;"></div>
+              <div class="result-row highlight">
+                <span class="result-label">🏆 Ahorro estimado año 1 (USD)</span>
+                <span class="result-value" id="r_total">—</span>
+              </div>
+              <div class="result-row">
+                <span class="result-label">Días de espera por pago</span>
+                <span class="result-value" style="color: #34D399;">3–4 → mismo día</span>
+              </div>
+            </div>
+            <div style="margin-top: 1.25rem; background: #F9F9F7; border: 1px solid #E5E7EB; border-radius: 12px; padding: 1.25rem;">
+              <p style="font-size: 0.75rem; color: #6B7280;">* Estimación orientativa. Supone que todo el volumen se fondea en pesos por CVU y no incluye la diferencia de tipo de cambio entre alternativas, que conviene comparar el día de cada operación. La bonificación de la apertura está sujeta a la activación de la cuenta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ ④ CONDICIONES ═══════════════════════════════ -->
+<section id="sec-condiciones" class="section dark">
+  <div class="container">
+    <div class="sec-header center">
+      <div class="section-badge">④ Condiciones comerciales</div>
+      <h2>Lo que incluye<br><em>la propuesta.</em></h2>
+      <p>Las condiciones aplican a cada una de las dos sociedades. Las ajustamos según el volumen y los casos de uso que validemos juntos.</p>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th class="col-jeeves">Propuesta TB Cargo</th>
+          <th>Lista</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="price-row"><td>Apertura de cuenta</td><td class="col-jeeves text-gold font-bold">Bonificada</td><td>US$ 500</td></tr>
+        <tr class="price-row"><td>Mantenimiento mensual</td><td class="col-jeeves text-gold font-bold">US$ 0</td><td>US$ 0</td></tr>
+        <tr class="price-row"><td>Transferencias salientes</td><td class="col-jeeves text-gold font-bold">Sin costo por operación</td><td>—</td></tr>
+        <tr class="price-row"><td>Fondeo en pesos (CVU → USD)</td><td class="col-jeeves text-gold font-bold">0,50%</td><td>0,50%</td></tr>
+        <tr class="price-row"><td>Tarjetas virtuales</td><td class="col-jeeves text-gold font-bold">Ilimitadas, sin costo</td><td>Ilimitadas, sin costo</td></tr>
+        <tr class="price-row"><td>Tarjetas físicas</td><td class="col-jeeves text-gold font-bold">Primeras 10 sin costo</td><td>Primeras 10 sin costo</td></tr>
+        <tr class="price-row"><td>Cashback en tarjetas</td><td class="col-jeeves text-gold font-bold">1% (2% en publicidad digital)</td><td>1%</td></tr>
+        <tr class="price-row"><td>Línea de crédito en USD</td><td class="col-jeeves text-gold font-bold">Disponible tras un período inicial de operación, con evaluación de Riesgo</td><td>—</td></tr>
+        <tr class="price-row"><td>Acceso multi-sociedad</td><td class="col-jeeves text-gold font-bold">Incluido</td><td>Incluido</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-4 mt-4">
+      <div style="text-align: center; padding: 1.5rem; background: rgba(255,255,255,0.04); border-radius: var(--radius); border: 1px solid var(--border);">
+        <div style="font-size: 2.2rem; font-weight: 900; color: var(--gold); letter-spacing: -0.04em;">USD · EUR</div>
+        <div style="font-size: 0.78rem; color: #6B7280; margin-top: 0.3rem;">Monedas de la cuenta</div>
+      </div>
+      <div style="text-align: center; padding: 1.5rem; background: rgba(255,255,255,0.04); border-radius: var(--radius); border: 1px solid var(--border);">
+        <div style="font-size: 2.2rem; font-weight: 900; color: var(--gold); letter-spacing: -0.04em;">Visa</div>
+        <div style="font-size: 0.78rem; color: #6B7280; margin-top: 0.3rem;">Tarjetas emitidas en EE.UU.</div>
+      </div>
+      <div style="text-align: center; padding: 1.5rem; background: rgba(255,255,255,0.04); border-radius: var(--radius); border: 1px solid var(--border);">
+        <div style="font-size: 2.2rem; font-weight: 900; color: var(--gold); letter-spacing: -0.04em;">&lt; 2 h</div>
+        <div style="font-size: 0.78rem; color: #6B7280; margin-top: 0.3rem;">Pagos a Brasil, México y Colombia</div>
+      </div>
+      <div style="text-align: center; padding: 1.5rem; background: rgba(255,255,255,0.04); border-radius: var(--radius); border: 1px solid var(--border);">
+        <div style="font-size: 2.2rem; font-weight: 900; color: var(--gold); letter-spacing: -0.04em;">2→1</div>
+        <div style="font-size: 0.78rem; color: #6B7280; margin-top: 0.3rem;">Sociedades en un solo acceso</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PRÓXIMOS PASOS ═══════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="sec-header">
+      <div class="section-badge light">Próximos pasos</div>
+      <h2>Cómo seguimos.</h2>
+    </div>
+    <ol class="steps-list">
+      <li><strong>Revisión interna.</strong> Sofía comparte la propuesta con los presidentes de las dos sociedades y con su equipo legal y contable.</li>
+      <li><strong>Reunión de casos de uso.</strong> Definimos con qué arranca cada sociedad (pago de fletes, proveedores en Brasil y China, tarjetas para la flota) y cerramos las condiciones.</li>
+      <li><strong>Apertura de cuentas.</strong> Se presenta la documentación de cada sociedad y María acompaña el onboarding de punta a punta.</li>
+      <li><strong>Primeras operaciones.</strong> Primer fondeo en pesos, primer pago al exterior y emisión de las tarjetas para los choferes.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CTA ═══════════════════════════════ -->
+<section id="sec-cta">
+  <div class="container">
+    <div class="cta-card">
+      <div class="section-badge" style="background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.3);">¿Listos para dar el siguiente paso?</div>
+      <h2>Sofía, sigamos avanzando.</h2>
+      <p>Como hablamos, cuando terminen la revisión interna coordinamos una reunión para repasar los casos de uso de cada sociedad y avanzar con la apertura.</p>
+      <div class="contact-card">
+        <div class="contact-avatar">MS</div>
+        <div class="contact-info">
+          <div class="name">María Sabatella Sanguinetti</div>
+          <div class="role">Account Executive · Jeeves Argentina</div>
+          <div class="email">maria.sanguinetti@tryjeeves.com</div>
+          <div class="email">+54 9 11 3079 3484</div>
+        </div>
+      </div>
+      <div class="cta-buttons">
+        <a href="https://calendar.app.google/uGk9d7LeprAqk2Td7" target="_blank" class="btn-primary">📅 Agendar reunión</a>
+        <a href="mailto:maria.sanguinetti@tryjeeves.com?subject=TB%20Cargo%20%C3%97%20Jeeves%20%C2%B7%20Propuesta&body=Hola%20Mar%C3%ADa%2C%20soy%20Sof%C3%ADa%20Tavolaro.%20Revisamos%20la%20propuesta%20y%20queremos%20avanzar." class="btn-ghost">✉ Escribirle a María</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer>
+  <p>
+    <strong>Jeeves</strong> · tryjeeves.com · Propuesta comercial · Pagos al exterior + Tarjetas corporativas · TB Cargo · Argentina<br>
+    <span style="margin-top: 0.3rem; display: inline-block;">Elaborado por María Sabatella Sanguinetti · Jeeves Argentina · Condiciones sujetas a aprobación de la cuenta</span>
+  </p>
+</footer>
+
+<!-- ═══════════════════════════════ JS CALCULADORA ═══════════════════════════════ -->
+<script>
+  function fmtUSD(n) {
+    return 'US$ ' + new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(Math.round(n));
+  }
+  function calcular() {
+    const vol    = parseFloat(document.getElementById('vol_transfer').value) || 0;
+    const costo  = (parseFloat(document.getElementById('costo_actual').value) || 0) / 100;
+    const gasto  = parseFloat(document.getElementById('gasto_tarjeta').value) || 0;
+    const FONDEO_JEEVES = 0.005;  // 0,50% fondeo ARS → USD
+    const CASHBACK      = 0.01;   // 1% cashback
+    const APERTURA      = 500;    // apertura bonificada
+
+    const actual   = vol * 12 * costo;
+    const jeeves   = vol * 12 * FONDEO_JEEVES;
+    const ahorroTr = actual - jeeves;
+    const cashback = gasto * 12 * CASHBACK;
+    const total    = ahorroTr + cashback + APERTURA;
+
+    document.getElementById('r_actual').textContent          = fmtUSD(actual);
+    document.getElementById('r_jeeves').textContent          = fmtUSD(jeeves);
+    document.getElementById('r_ahorro_transfer').textContent = fmtUSD(ahorroTr);
+    document.getElementById('r_cashback').textContent        = fmtUSD(cashback);
+    document.getElementById('r_total').textContent           = fmtUSD(total);
+  }
+  calcular();
+</script>
+</body>
+</html>
